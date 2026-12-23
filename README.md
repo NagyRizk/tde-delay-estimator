@@ -4,10 +4,9 @@ A Streamlit dashboard for comparing statistical and model-based process time-del
 
 ## Features
 - Stage 1: controlled first-order-plus-dead-time benchmark results.
-- Stage 2: synthetic multivariable benchmark results (when the Stage 2 snapshot is included).
-- Stage 3: saved Tennessee Eastman benchmark estimates.
-- Stage 4: Box–Jenkins gas-furnace benchmark.
+- Stage 4: Box–Jenkins gas-furnace benchmark results.
 - Upload a regularly sampled CSV, choose input/output signals, and estimate delay with Pearson, Spearman, mutual information, distance correlation, prewhitened variants, and ARX.
+- Stage 2 and Stage 3 views are included in the interface but their result snapshot files are not yet in this repository.
 
 ## Run locally
 ```bash
@@ -19,10 +18,9 @@ streamlit run app.py
 A lag L aligns x[k-L] with y[k]. A positive lag means the input precedes the output.
 
 ## Data limitations
-The raw Tennessee Eastman files are not included. Stage 3 uses the saved results snapshot. The dashboard does not rerun the Tennessee Eastman benchmark from raw data.
+The Tennessee Eastman raw files are not included. Stage 3 requires its saved result snapshot; the app does not rerun the benchmark from raw data. The Stage 2 full result table and PDF report have not yet been uploaded to this repository.
 
 ## Project structure
 - `app.py`: Streamlit interface.
 - `tde_lib.py`: shared estimator implementations.
-- `results_snapshot/`: benchmark result files.
-- `gas_furnace.csv`: Box–Jenkins gas-furnace data.
+- `results_snapshot/`: currently includes Stage 1 summary metrics and Stage 4 gas-furnace estimates.
