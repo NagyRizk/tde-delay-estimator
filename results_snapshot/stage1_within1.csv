@@ -1,0 +1,11 @@
+scenario,ARX search,MI (binned),Pearson,Prewhitened xcorr,Spearman,dCorr
+baseline,100,3.3333,3.3333,100,3.3333,0
+steps,100,26.6667,6.6667,83.3333,6.6667,10
+noise_snr1,100,20,13.3333,100,16.6667,13.3333
+slow_tau,100,0,0,60,0,0
+autocorr_input,100,0,0,100,0,0
+autocorr_noise,100,0,0,100,3.3333,0
+common_disturbance,100,23.3333,10,100,6.6667,10
+closed_loop,100,0,0,80,0,0
+nonlinear,40,86.6667,36.6667,30,20,100
+varying_delay,10,20,30,10,23.3333,30
