@@ -1,26 +1,33 @@
-# Time-Delay Estimator
+# Process Delay Time Finder
 
-A Streamlit dashboard for comparing statistical and model-based process time-delay estimators.
-
-## Features
-- Stage 1: controlled first-order-plus-dead-time benchmark results.
-- Stage 4: Box–Jenkins gas-furnace benchmark results.
-- Upload a regularly sampled CSV, choose input/output signals, and estimate delay with Pearson, Spearman, mutual information, distance correlation, prewhitened variants, and ARX.
-- Stage 2 and Stage 3 views are included in the interface but their result snapshot files are not yet in this repository.
+A Streamlit application for estimating process time delay from synthetic benchmark cases or uploaded process data.
 
 ## Run locally
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Lag convention
-A lag L aligns x[k-L] with y[k]. A positive lag means the input precedes the output.
+## Application workflow
 
-## Data limitations
-The Tennessee Eastman raw files are not included. Stage 3 requires its saved result snapshot; the app does not rerun the benchmark from raw data. The Stage 2 full result table and PDF report have not yet been uploaded to this repository.
+1. Choose a labelled synthetic case or upload a CSV.
+2. Select the input/manipulated variable and output/process variable.
+3. Choose the maximum lag and estimation methods.
+4. Run the comparison and inspect the estimated delay and evidence labels.
+5. Optionally record an engineer review and download the results.
 
-## Project structure
-- `app.py`: Streamlit interface.
-- `tde_lib.py`: shared estimator implementations.
-- `results_snapshot/`: currently includes Stage 1 summary metrics and Stage 4 gas-furnace estimates.
+The synthetic cases include linear and nonlinear response, short and long delays, changing flow, operating changes, weak excitation, multiple inputs, noise, and missing samples.
+
+## Main files
+
+- `app.py` — Streamlit interface and review workflow.
+- `assignment_benchmark.py` — estimator interface used by the app.
+- `cases.py` — reproducible synthetic process data.
+- `requirements.txt` — minimal Streamlit runtime dependencies.
+
+The repository also retains the earlier benchmark scripts and reports. Some optional research scripts use additional packages or external datasets and are not required to run the Streamlit app.
+
+## Interpretation
+
+A delay estimate is not automatically proof of a physical transport delay. Check excitation, operating conditions, flow, data quality, and consistency across methods before using an estimate operationally. The app's simplified comparison methods are exploratory; treat results marked Review or Unclear accordingly.
